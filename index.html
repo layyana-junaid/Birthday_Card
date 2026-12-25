@@ -417,7 +417,7 @@
   </main>
 
   <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Birthday card for Bilal">
-    <button class="close" id="close" aria-label="Close card">&times;</button>
+    <button class="close" id="close" aria-label="Return card to envelope">&times;</button>
     <p class="tip">Tap the card to open it</p>
     <div class="book" id="book">
       <div class="page">
@@ -559,11 +559,16 @@
   gift.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapGift(e); } });
 
   function closeCard() {
+    clearTimeout(showTimer);
     gift.classList.remove('unwrapped', 'blown');
     cue.textContent = 'tap the gift';
     stage.classList.remove('show', 'opened');
     book.classList.remove('open');
     card.classList.remove('away');
+    if (env.classList.contains('open')) {
+      env.classList.remove('open');
+      hint.textContent = 'Tap the envelope to open it';
+    }
   }
   document.getElementById('close').addEventListener('click', closeCard);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
