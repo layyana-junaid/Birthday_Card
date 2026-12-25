@@ -72,7 +72,11 @@
   .title { position: relative; z-index: 3; }
   .hint { position: relative; z-index: 3; }
   .deco { position: absolute; pointer-events: none; }
-  .sprig { width: 37%; z-index: 0; filter: drop-shadow(3px 7px 6px rgba(20,25,55,0.4)); }
+  .sprig {
+    width: 37%;
+    z-index: 0;
+    filter: drop-shadow(3px 7px 6px rgba(20,25,55,0.4)) saturate(1.35) brightness(0.86);
+  }
   .sprig.a { left: -28%; bottom: -16%; transform: rotate(-48deg); }
   .sprig.b { right: -28%; top: -14%; transform: rotate(40deg) scaleX(-1); }
   /* left: sunflower top, lavender bottom. right: lavender top, sunflower bottom */
@@ -80,7 +84,10 @@
   .sun { width: 34%; }
   .sun.tl { left: -33%; top: -5%; transform: rotate(-12deg); }
   .sun.br { right: -33%; bottom: -12%; transform: rotate(14deg); }
-  .leaves { width: 21%; }
+  .leaves {
+    width: 21%;
+    filter: drop-shadow(3px 7px 6px rgba(20,25,55,0.35)) saturate(1.4) hue-rotate(12deg) brightness(0.92);
+  }
   .leaves.tl { left: -27%; top: -10%; transform: rotate(-70deg); }
   .leaves.br { right: -27%; bottom: -20%; transform: rotate(118deg); }
   .leaves.bl { left: -20%; bottom: -24%; transform: rotate(-128deg); }
