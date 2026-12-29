@@ -32,10 +32,9 @@
     /* gingham: two sets of translucent blue stripes on cream */
     background-color: #F3EFE2;
     background-image:
-      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMTYiIGhlaWdodD0iMjE2Ij48cG9seWdvbiBwb2ludHM9IjEzLjUsNS41IDE1LjgsMTAuNCAyMS4xLDExLjAgMTcuMiwxNC43IDE4LjIsMjAuMCAxMy41LDE3LjMgOC44LDIwLjAgOS44LDE0LjcgNS45LDExLjAgMTEuMiwxMC40IiBmaWxsPSIjRkZERjVBIiBzdHJva2U9IiNGRkRGNUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTIxLjUsNjEuNSAxMjMuMiw2NS4yIDEyNy4yLDY1LjYgMTI0LjIsNjguNCAxMjUuMCw3Mi40IDEyMS41LDcwLjQgMTE4LjAsNzIuNCAxMTguOCw2OC40IDExNS44LDY1LjYgMTE5LjgsNjUuMiIgZmlsbD0iI0ZGREY1QSIgc3Ryb2tlPSIjRkZERjVBIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjY3LjUsMTE1LjAgNjkuMywxMTkuMCA3My43LDExOS41IDcwLjUsMTIyLjUgNzEuMywxMjYuOCA2Ny41LDEyNC42IDYzLjcsMTI2LjggNjQuNSwxMjIuNSA2MS4zLDExOS41IDY1LjcsMTE5LjAiIGZpbGw9IiNGRkRGNUEiIHN0cm9rZT0iI0ZGREY1QSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxNzUuNSwxNjcuNSAxNzcuOCwxNzIuNCAxODMuMSwxNzMuMCAxNzkuMiwxNzYuNyAxODAuMiwxODIuMCAxNzUuNSwxNzkuMyAxNzAuOCwxODIuMCAxNzEuOCwxNzYuNyAxNjcuOSwxNzMuMCAxNzMuMiwxNzIuNCIgZmlsbD0iI0ZGREY1QSIgc3Ryb2tlPSIjRkZERjVBIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="),
       linear-gradient(90deg, rgba(74,118,184,0.45) 50%, transparent 50%),
       linear-gradient(rgba(74,118,184,0.45) 50%, transparent 50%);
-    background-size: 216px 216px, 54px 54px, 54px 54px;
+    background-size: 54px 54px;
     color: var(--cream);
     font-family: "DM Sans", system-ui, sans-serif;
     overflow: hidden;
@@ -373,6 +372,36 @@
   @keyframes smoke { 0% { opacity: 0.7; transform: translateY(8px); } 100% { opacity: 0; transform: translateY(-18px); } }
   .blown ~ .joke { opacity: 1; transform: none; }
 
+  /* message page: heading just above the wish, sign-off bottom right */
+  .book .page { justify-content: center; padding: 8% 9%; }
+  .page .dear { font-size: calc(var(--pw) * 0.115); line-height: 1.1; margin: 0 0 3%; }
+  .page .wish { font-size: calc(var(--pw) * 0.04 * var(--fit, 1)); line-height: 1.55; }
+  .page .sign { align-self: flex-end; text-align: right; font-size: calc(var(--pw) * 0.075); line-height: 1.2; margin-top: 4%; }
+  @media (max-width: 700px) and (orientation: portrait) {
+    .stage { --pw: min(84vw, 36vh); }
+    .page .wish { font-size: calc(var(--pw) * 0.043 * var(--fit, 1)); line-height: 1.45; }
+  }
+
+  /* living stars: each rocks and glows at its own slow pace */
+  .sky { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }  /* above the shaded edges */
+  .twinkle {
+    position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2);
+    filter: drop-shadow(0 2px 2px rgba(20,30,70,0.35)) drop-shadow(0 0 6px rgba(255,230,0,0.95));
+    animation: twinkle var(--time) ease-in-out var(--delay) infinite alternate;
+  }
+  .twinkle::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, #FFF56B, #FFE600 45%, #FFC800);
+    clip-path: polygon(50% 0, 62% 34%, 98% 35%, 69% 57%, 79% 91%, 50% 71%, 21% 91%, 31% 57%, 2% 35%, 38% 34%);
+  }
+  .twinkle.tiny { opacity: 0.9; }
+  @keyframes twinkle {
+    from { transform: rotate(-16deg) scale(0.82); opacity: 0.85; }
+    to   { transform: rotate(16deg) scale(1.12); opacity: 1; }
+  }
+  body:has(.stage.show) .twinkle { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+
   .book.open .cover { pointer-events: none; }  /* the hidden front must not catch taps */
 
   /* upright phones: the cover lifts upward, so both pages stay readable */
@@ -429,9 +458,11 @@
     <div class="book" id="book">
       <div class="page">
         <!-- EDIT THE WISH HERE -->
-        <p class="dear">Dear Bilal,</p>
-        <p class="wish">Happy birthday! I hope today is full of good food, loud laughs and people who make you feel special. May this year bring you closer to everything you have been working for. You are one year older now, so we will expect one year wiser too. No pressure.</p>
-        <p class="sign">With love</p>
+        <p class="dear">Hello Bilal</p>
+        <p class="wish">Happy Birthday Kiddo! Have an amazing birthday and a very amazing year. May you always be happy and blessed. I really pray that you get the one thing you eagerly want, and Inshallah it'll happen soon, ik you're working really hard for it, tension nhi lo hojaiga and bht acha hoga. Stay the same crazy ambitious and soft spoken person you already are. Anways have an amazing day and once again happy birthday!</p>
+        <p class="sign">With love, 
+          <br>Layyana <3 <br>
+          </p>
       </div>
       <div class="leaf">
         <div class="side cover" id="cover">
@@ -565,6 +596,21 @@
   gift.addEventListener('click', tapGift);
   gift.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapGift(e); } });
 
+  // shrink the wish slightly if it would ever spill past the gold border
+  function fitWish() {
+    const page = document.querySelector('.book .page');
+    const first = page.querySelector('.dear'), last = page.querySelector('.sign');
+    let fit = 1;
+    page.style.setProperty('--fit', fit);
+    while (fit > 0.7 && last.offsetTop + last.offsetHeight - first.offsetTop > page.clientHeight - 36) {
+      fit -= 0.03;
+      page.style.setProperty('--fit', fit);
+    }
+  }
+  document.fonts.ready.then(fitWish);
+  addEventListener('resize', fitWish);
+  book.addEventListener('click', fitWish);
+
   function closeCard() {
     clearTimeout(showTimer);
     gift.classList.remove('unwrapped', 'blown');
@@ -579,6 +625,31 @@
   }
   document.getElementById('close').addEventListener('click', closeCard);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
+
+  // place stars in the centres of the dark gingham squares
+  const sky = document.createElement('div');
+  sky.className = 'sky';
+  sky.setAttribute('aria-hidden', 'true');
+  document.body.prepend(sky);
+  function fillSky() {
+    sky.innerHTML = '';
+    const big = { '0,0': 17, '2,1': 13, '1,2': 14, '3,3': 17 };  // repeats every 4 squares
+    for (let j = 0; j * 54 < innerHeight; j++) {
+      for (let i = 0; i * 54 < innerWidth; i++) {
+        let size = big[(i % 4) + ',' + (j % 4)];
+        const tiny = !size && Math.random() < 0.1;
+        if (tiny) size = 6 + Math.random() * 3;
+        if (!size) continue;
+        const star = document.createElement('i');
+        star.className = tiny ? 'twinkle tiny' : 'twinkle';
+        star.style.cssText = `left:${13.5 + 54 * i}px;top:${13.5 + 54 * j}px;--size:${size}px;` +
+          `--time:${2.4 + Math.random() * 2.6}s;--delay:${-Math.random() * 5}s`;
+        sky.appendChild(star);
+      }
+    }
+  }
+  fillSky();
+  addEventListener('resize', fillSky);
 </script>
 </body>
 </html>
